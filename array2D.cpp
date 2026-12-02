@@ -48,9 +48,7 @@ int main() {
 
     int nilai[10][10] = {} ;
     string nama[] ={"jabez", "jordan", "jobel"};
-    string keterangan[] = {"Nama", "Matematika", "Bahasa indonesia", "Bahasa Inggris", "RataRata"};
-    int RataRata;
-
+    string keterangan[] = {"Nama", "Matematika", "Bahasa indonesia", "Bahasa Inggris", "Rata Rata"};
     for (int i = 0 ; i < 3 ; i++) {
         for(int j = 0 ; j < 3 ; j++) {
             cout << "masukan nilai ["<<nama[i]<<"] ["<<keterangan[j + 1]<<"] :  ";
@@ -58,18 +56,34 @@ int main() {
         }
     }
 
+    float rataRata[3];
+    for (int i = 0 ; i < 3 ; i++) {
+        int total = 0;
+        for (int j = 0 ; j < 3 ; j++) {
+            total += nilai[i][j];
+        }
+        rataRata[i] = static_cast<float>(total) / 3;
+    }
+
     cout<< "LAPORAN NILAI MAHASISWA"<<endl;
     cout<< "=------------------------------------------------------------------------------------="<<endl;
     for (int i = 0 ; i < 5 ; i++) {
-        cout << keterangan[i]<<"\t\t";
+        cout << keterangan[i]<<"\t";
     }cout<<endl;
     for ( int i = 0 ; i < 3 ; i++) {
         cout<<nama[i]<<"\t\t";
         for ( int j = 0 ; j < 3 ; j++) {
-            cout<<nilai[i][j]<<"\t\t\t";
-        }cout<<endl;
+            cout<<nilai[i][j]<<"\t\t";
+        }
+        cout<<rataRata[i]<<endl;
     }
     cout<< "=------------------------------------------------------------------------------------="<<endl;
 
+    cout<<endl;
 
+    cout << "semangat ngodingnya" << endl;
+
+
+
+    
 }
