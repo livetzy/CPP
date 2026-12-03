@@ -83,7 +83,29 @@ int main() {
 
     cout << "semangat ngodingnya" << endl;
 
+    cout << "jangan sampai istirahat" << endl;
+    cout << "jangan sampai makan" << endl;
+    cout << "jangan sampai tidur" << endl;
+    cout << "jangan sampai minum" << endl;
+
+    int main[3][3] = {};
+
+    for (int i = 0 ; i < 3 ; i++) {
+        for (int j = 0 ; j < 3 ; j++) {
+            cout << "masukan nilai ["<<i<<"] ["<<j<<"] : ";
+            cin>>main[i][j];
+        }
+    }
+
+    for (int i = 0 ; i < 3 ; i++) {
+        for (int j = 0 ; j < 3 ; j++) {
+            cout << "nilai ["<<i<<"] ["<<j<<"] : " <<main[i][j]<<endl;
+        }
+    }
 
 
-    
+
+
+
+
 }
