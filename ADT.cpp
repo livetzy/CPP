@@ -1,68 +1,83 @@
 #include <iostream>
 #include <string>
+#include <iomanip>
 using namespace std;
 
-struct Mahasiswa{
-    string nim;
-    string nama;
-    float ipk;
+struct Obat{
+    string Kode;
+    string Nama;
+    int harga;
+    int stok;
 };
 
-struct mentor{
-    string nim;
-    string nama;
-    float ipk;
-};
-
-struct Dosen{
-    string nim ;
-    string nama;
-    float akumulasi;
+struct Penjualan
+{
+    string kodeObat;
+    string namaObat;
+    int jumlah;
+    int harga;
+    int subtotal;   
 };
 
 
 int main() {
-    Mahasiswa mhs;
-    mhs.nim = "123456";
-    mhs.nama = "John Doe";
-    mhs.ipk = 3.75;
 
-    cout << "===== Data Mahasiswa =====" << endl;
-    cout << "NIM: " << mhs.nim << endl;
-    cout << "Nama: " << mhs.nama << endl;
-    cout << "IPK: " << mhs.ipk << endl;
+    Obat daftarObat[5] = {
+        {"O001", "Paracetamol", 5000, 20},
+        {"O002", "Promag", 8000, 15},
+        {"O003", "Bodrex", 4000, 25},
+        {"O004", "Amoxicillin", 10000, 10},
+        {"O005", "Vitamin C", 6000, 30}
+    };
 
-    cout << endl;
+    Penjualan Transaksi[100] ;
 
-    mentor mtr; 
-    mtr.nim = "789012";
-    mtr.nama = "Jane Smith";
-    mtr.ipk = 3.85;
+    int jumlahTransaksi = 0;
+    int pilihan , jumlah ;
+    int totalBayar;
+    char ulang;
 
-    cout << "===== Data Mentor =====" << endl;
-    cout << "NIM Mentor: " << mtr.nim << endl;
-    cout << "Nama Mentor: " << mtr.nama << endl;
-    cout << "IPK Mentor: " << mtr.ipk << endl;
+    cout << "========================" << endl;
+    cout << "   APOTEK SEGAR WARAS   " << endl;
+    cout << "     PENJUALAN OBAT     " << endl;
+    cout << "========================" << endl;
 
-    Dosen dsn;
-    dsn.nim = "345678";
-    dsn.nama = "Dr. Alice Johnson";
-    dsn.akumulasi = 4.0;
+    do {
 
-    cout << "===== Data Dosen =====" << endl;
-    cout << "NIM Dosen: " << dsn.nim << endl;
-    cout << "Nama Dosen: " << dsn.nama << endl;
-    cout << "Akumulasi: " << dsn.akumulasi << endl;
+        cout << "\n DAFTAR OBAT \n";
+        cout << "==================================" << endl;
 
-    return 0;
-}
+        cout << left << setw(18) << "N0"
+            << setw(12) << "Nama Obat"
+            << setw(12) << "Harga"
+            << "Stok\n";
 
+        for (int i = 0 ; i < 5 ; i++) {
+            cout << left << setw(18) << i + 1
+                << setw(12) << daftarObat[i].Kode
+                << setw(12) << daftarObat[i].Nama
+                << setw(12) << daftarObat[i].harga
+                << daftarObat[i].stok;
 
+        }
 
+        cout << "Pilih Obat Berdasarkan Nomor : ";
+        cin>>pilihan;
 
+        if (pilihan < 1 || pilihan > 5) {
+            cout << " Pilihan Obat Tidak Valid " << endl;
+            continue;
+        }
 
+        cout << "Masukan Jumlah Obat Yang ingin Di beli : ";
+        cin>>jumlah;
+        
+        if (jumlah <= 0){
+            cout << "Pembelian Harus Lebih dari 0!" << endl;
+        }
 
-
-
-
-
+        if (jumlah > daftarObat[pilihan - 1].stok){
+            cout << "Stok Obat Habis Tersisa : "
+            << jumlah - daftarObat[pilihan - 1] ; 
+        }
+    };
