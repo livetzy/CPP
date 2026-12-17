@@ -15,27 +15,31 @@ int pembagian(int a, int b){
 };
 
 int main() {
-
     int a ;
     int b ;
     string opr;
+    char ulang;
 
-    cout << "Masukan Nilai Pertama : ";
-    cin>>a;
+    do {
 
-    cout << "Masukan Nilai Kedua : ";
-    cin>>b;
+        cout << "Masukan Nilai Pertama : ";
+        cin>>a;
+        cout << "Masukan Nilai Kedua : ";
+        cin>>b;
+        cout << "Masukan Operator : ";
+        cin>>opr;
 
-    cout << "Masukan Operator : ";
-    cin>>opr;
+        if (opr == "+"){
+            cout << "Penjumlahan : " << penjumlahan(a,b) << endl;
+        }if (opr == "-") {
+            cout << "Pengurangan : " << penggurangan(a,b) << endl;
+        }if (opr == "*") {
+            cout << "Perkalian : " << perkalian(a,b) << endl;
+        }if (opr == "/") {
+            cout << "pembagian : " << pembagian(a,b) << endl;
+        }
+        cout << "ingin menggulang : ";
+        cin>>ulang;
 
-    if (opr == "+"){
-        cout << "Penjumlahan : " << penjumlahan(a,b) << endl;
-    }if (opr == "-") {
-        cout << "Pengurangan : " << penggurangan(a,b) << endl;
-    }if (opr == "*") {
-        cout << "Perkalian : " << perkalian(a,b) << endl;
-    }if (opr == "/") {
-        cout << "pembagian : " << pembagian(a,b) << endl;
-    }
+    }while (ulang == 'y' || ulang == 'Y');
 }
