@@ -77,7 +77,18 @@ int main() {
         }
 
         if (jumlah > daftarObat[pilihan - 1].stok){
-            cout << "Stok Obat Habis Tersisa : "
-            << jumlah - daftarObat[pilihan - 1] ; 
+            cout << "Stok Obat Habis Tersisa : " << endl;
+            cout << daftarObat[pilihan - 1] .stok << endl;
         }
-    };
+
+        cout << "Transaksi Berhasil Di Tambahkan" << endl;
+        cout << endl;
+        cout << "\n Tambah Pembelian Lagi? :";
+        cin>> ulang;
+
+    } while ( ulang == 'y' || ulang == 'Y');
+
+    
+
+        
+
