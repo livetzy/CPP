@@ -43,22 +43,21 @@ int main() {
     cout << "========================" << endl;
 
     do {
-
         cout << "\n DAFTAR OBAT \n";
         cout << "==================================" << endl;
 
-        cout << left << setw(18) << "N0"
-            << setw(12) << "Nama Obat"
+        cout << left << setw(10) << "N0"
+            << setw(12) << "Kode"
+            << setw(14) << "Nama Obat"
             << setw(12) << "Harga"
             << "Stok\n";
 
         for (int i = 0 ; i < 5 ; i++) {
-            cout << left << setw(18) << i + 1
+            cout << left << setw(10) << i + 1
                 << setw(12) << daftarObat[i].Kode
-                << setw(12) << daftarObat[i].Nama
+                << setw(14) << daftarObat[i].Nama
                 << setw(12) << daftarObat[i].harga
-                << daftarObat[i].stok;
-
+                << daftarObat[i].stok << endl;
         }
 
         cout << "Pilih Obat Berdasarkan Nomor : ";
@@ -88,7 +87,9 @@ int main() {
 
     } while ( ulang == 'y' || ulang == 'Y');
 
-    
+    cout << "Masukan angka selanjutnya" << endl;
 
+    
+}
         
 
