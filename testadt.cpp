@@ -72,7 +72,7 @@ int main () {
         cin>>jumlah;
 
         if(jumlah <= 0 || jumlah > daftarObat[pilihan - 1].stok) {
-            cout << "Jumlah Yang Di masukan Tidak Valid" << endl;
+            cout << "stok tidak cukup !" << endl;
             continue;
         };
 
@@ -88,11 +88,11 @@ int main () {
         daftarObat[pilihan - 1].harga;
 
         Transaksi[pilihan - 1].subtotal = 
-        jumlah * daftarObat[pilihan - 1].harga;
+        daftarObat[pilihan - 1].harga * jumlah;
 
         daftarObat[pilihan - 1].stok -= jumlah;
 
-        totalBayar += Transaksi[jumlahTransaksi].subtotal;
+        totalBayar += Transaksi[pilihan - 1].subtotal;
 
         jumlahTransaksi++;
 
@@ -102,7 +102,6 @@ int main () {
         cin>>ulang;
 
     } while (ulang == 'y' || ulang == 'Y');
-
 
     cout << "========================" << endl;
     cout << "   STRUCT BELANJAAN     " << endl;
@@ -114,31 +113,22 @@ int main () {
          << setw(12) << "NAMA OBAT"
          << setw(12) << "Jumlah"
          << setw(12) << "HARGA"
-         << "SUBTOTAL]\n";
+         << "SUBTOTAL\n";
 
-
-    cout << "-------------------------" << endl;
-
-    for (int i = 0 ; i < jumlahTransaksi; i++) {
+    for (int i = pilihan - 1; i < pilihan ; i++) {
         cout << left << setw(18) << pilihan 
              << setw(12) << Transaksi[i].kodeObat
              << setw(12) << Transaksi[i].namaObat
              << setw(12) << Transaksi[i].jumlah
              << setw(12) << Transaksi[i].harga
              << Transaksi[i].subtotal << endl;
-
     }
-
-
     cout << "==================" << endl;
     cout << "Total Pembayaran  : " << totalBayar << endl;
     cout << "===============================" << endl;
     cout << "Terimakasih Telah Berbelanja " << endl;
 
     return 0;
-
-
-
 
 
 }

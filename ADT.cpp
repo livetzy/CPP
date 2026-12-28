@@ -14,8 +14,8 @@ struct Penjualan
 {
     string kodeObat;
     string namaObat;
-    int jumlah;
-    int harga;
+    int Jumlah;
+    int Harga;
     int subtotal;   
 };
 
@@ -80,6 +80,31 @@ int main() {
             cout << daftarObat[pilihan - 1] .stok << endl;
         }
 
+        Transaksi[pilihan - 1].kodeObat = 
+        daftarObat[pilihan - 1].Kode;
+
+        Transaksi[pilihan - 1].namaObat = 
+        daftarObat[pilihan - 1].Nama;
+
+        Transaksi[pilihan - 1].Jumlah = 
+        jumlah;
+
+        Transaksi[pilihan - 1].Harga = 
+        daftarObat[pilihan - 1].harga;
+
+        Transaksi[pilihan - 1].kodeObat = 
+        daftarObat[pilihan - 1].Kode;
+
+        Transaksi[pilihan - 1].subtotal = 
+        Transaksi[pilihan - 1].Harga * jumlah;
+
+        daftarObat[pilihan - 1].stok -= jumlah;
+
+        totalBayar += Transaksi[pilihan - 1].subtotal;
+
+        jumlahTransaksi++;
+        
+
         cout << "Transaksi Berhasil Di Tambahkan" << endl;
         cout << endl;
         cout << "\n Tambah Pembelian Lagi? :";
@@ -87,9 +112,36 @@ int main() {
 
     } while ( ulang == 'y' || ulang == 'Y');
 
-    cout << "Masukan angka selanjutnya" << endl;
+    cout << "========================" << endl;
+    cout << "   STRUCT BELANJAAN     " << endl;
+    cout << "   APOTEK SEGAR WARAS   " << endl;
+    cout << "========================" << endl;
 
+    cout << left << setw(12) << "NO"
+         << setw(12) << "KODE OBAT"
+         << setw(12) << "NAMA OBAT"
+         << setw(12) << "Jumlah"
+         << setw(12) << "HARGA"
+         << "SUBTOTAL\n";
+
+    for (int i = 0 ; i < jumlahTransaksi; i++) {
+        cout << left << setw(12) << pilihan 
+             << setw(12) << Transaksi[i].kodeObat
+             << setw(12) << Transaksi[i].namaObat
+             << setw(12) << Transaksi[i].Jumlah
+             << setw(12) << Transaksi[i].Harga
+             << Transaksi[i].subtotal << endl;
+
+    }
+
+
+    cout << "==================" << endl;
+    cout << "Total Pembayaran  : " << totalBayar << endl;
+    cout << "===============================" << endl;
+    cout << "Terimakasih Telah Berbelanja " << endl;
     
 }
+
+
         
 
