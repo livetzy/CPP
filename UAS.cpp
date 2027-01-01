@@ -64,22 +64,14 @@ int main() {
     cout <<"Total Nilai Seluruh Aset Gudang :" << total << endl;
     cout<<endl;
 
-    cout << "Masukan kode barang yang ingin dicari : ";
-    getline(cin, daftarBarang[0].kode);
-
-    cout << "Barang dengan kode " << daftarBarang[0].kode << " adalah : " << endl;
-    cout << daftarBarang[0].nama << endl;
-    cout << daftarBarang[0].stok << endl;
-    cout << daftarBarang[0].harga << endl;
-
     cout << "Masukan Kode Barang yang ingin dicari : ";
     getline(cin, carikode);
 
     for (int i = 0 ; i < jumlah ; i++) {
 
         if(daftarBarang[i].kode == carikode) {
-            cout << "Barang dengan kode " << daftarBarang[i].kode << "Ditemukan" << endl;
-            cout << daftarBarang[i].nama << "( Stok :" << daftarBarang[i].stok << ",  Harga :" << daftarBarang[i].harga << ")" << endl;
+            cout << "Barang dengan kode " << daftarBarang[i].kode << " Ditemukan" << endl;
+            cout << daftarBarang[i].nama << "( Stok : " << daftarBarang[i].stok << ",  Harga : " << daftarBarang[i].harga << ")" << endl;
         }
     }
     
