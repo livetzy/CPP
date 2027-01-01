@@ -101,7 +101,7 @@ int main() {
         daftarObat[pilihan - 1].stok -= jumlah;
 
         totalBayar += Transaksi[pilihan - 1].subtotal;
-
+  
         jumlahTransaksi++;
         
 
