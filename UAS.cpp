@@ -22,6 +22,7 @@ int main() {
     Barang daftarBarang[50] = {};
 
     cout << "Masukan Jumlah Jenis Barang (1 - 50) :";
+    
     cin>>jumlah;
 
     cout << "=== DAFTAR INFENTARIS GUDANG ===" << endl;
@@ -70,10 +71,9 @@ int main() {
     for (int i = 0 ; i < jumlah ; i++) {
 
         if(daftarBarang[i].kode == carikode) {
-            cout << "Barang dengan kode " << daftarBarang[i].kode << " Ditemukan" << endl;
+            cout << "Barang dengan kode " << daftarBarang[i].kode << " Ditemukan :" << endl;
             cout << daftarBarang[i].nama << " ( Stok : " << daftarBarang[i].stok << ",  Harga : " << daftarBarang[i].harga << ")" << endl;
             cout << endl;
         }
-    }
-    
+
 }  
