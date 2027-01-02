@@ -71,7 +71,8 @@ int main() {
 
         if(daftarBarang[i].kode == carikode) {
             cout << "Barang dengan kode " << daftarBarang[i].kode << " Ditemukan" << endl;
-            cout << daftarBarang[i].nama << "( Stok : " << daftarBarang[i].stok << ",  Harga : " << daftarBarang[i].harga << ")" << endl;
+            cout << daftarBarang[i].nama << " ( Stok : " << daftarBarang[i].stok << ",  Harga : " << daftarBarang[i].harga << ")" << endl;
+            cout << endl;
         }
     }
     
